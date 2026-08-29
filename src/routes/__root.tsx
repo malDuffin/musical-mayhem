@@ -1,0 +1,39 @@
+import { createRootRoute, HeadContent, Outlet, Scripts } from "@tanstack/react-router";
+import appCss from "../styles.css?url";
+
+export const Route = createRootRoute({
+  head: () => ({
+    meta: [
+      { charSet: "utf-8" },
+      {
+        name: "viewport",
+        content:
+          "width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover",
+      },
+      {
+        name: "description",
+        content:
+          "Musical Mayhem — Conduct it. Then play it. Hand tracking, VR, and every instrument in the pit.",
+      },
+      { title: "Musical Mayhem" },
+      { name: "theme-color", content: "#0a0a0c" },
+      { name: "apple-mobile-web-app-capable", content: "yes" },
+    ],
+    links: [{ rel: "stylesheet", href: appCss }],
+  }),
+  component: RootDocument,
+});
+
+function RootDocument() {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <HeadContent />
+      </head>
+      <body className="bg-bg text-fg antialiased">
+        <Outlet />
+        <Scripts />
+      </body>
+    </html>
+  );
+}
